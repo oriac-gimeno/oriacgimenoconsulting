@@ -47,7 +47,7 @@ const home = {
         lLead: 'Most commercial problems are misdiagnosed before they are mismanaged. I start with the numbers you already have, establish what is actually happening, and only then recommend. Every recommendation carries the KPI that proves it worked.',
         rEyebrow: 'My process', rTicks: [['Diagnose before prescribing.', 'Evidence first, opinions later.'], ['AI-informed commercial strategy.', 'Machines surface patterns, people decide.'], ['Hands-on implementation.', 'I stay until it runs without me.'], ['Measurable governance.', 'Defined KPIs, owners and review cadence.']] },
       { kind: 'stats', eyebrow: 'Results', h2: 'What this has produced', items: [['20%', 'year-over-year growth delivered in the healthcare segment.'], ['80%', 'of stranded stock recovered and returned to revenue.']] },
-      { kind: 'quotes', cream: true, eyebrow: 'Clients', h2: 'Serving partners since 2021', items: ['Furniture importer, Spain', 'Interior design studio, Barcelona', 'Founder, Menorca'] } ] },
+      { kind: 'quotes', pending: true, cream: true, eyebrow: 'Clients', h2: 'Serving partners since 2021', items: ['Furniture importer, Spain', 'Interior design studio, Barcelona', 'Founder, Menorca'] } ] },
   es: { title: 'Oriac Gimeno Consulting | Estrategia comercial y gobernanza de la IA',
     desc: 'Desarrollo de negocio y estrategia comercial para empresas B2B internacionales. Veinte años en Europa, América, Oriente Medio, Magreb y África. Barcelona.',
     eyebrow: 'B2B internacional · Barcelona', h1: 'La IA no toma decisiones comerciales. Las personas sí.',
@@ -64,7 +64,7 @@ const home = {
         lLead: 'La mayoría de los problemas comerciales se diagnostican mal antes de gestionarse mal. Empiezo por los números que ya tienes, establezco qué está pasando de verdad y solo entonces recomiendo. Cada recomendación lleva el KPI que demuestra si funcionó.',
         rEyebrow: 'Mi proceso', rTicks: [['Diagnosticar antes de recetar.', 'Primero la evidencia, después las opiniones.'], ['Estrategia comercial informada por IA.', 'La máquina detecta patrones, las personas deciden.'], ['Implantación sobre el terreno.', 'Me quedo hasta que funciona sin mí.'], ['Gobernanza medible.', 'KPI definidos, responsables y cadencia de revisión.']] },
       { kind: 'stats', eyebrow: 'Resultados', h2: 'Qué ha producido esto', items: [['20%', 'de crecimiento interanual en el segmento sanitario.'], ['80%', 'del stock inmovilizado recuperado y devuelto a ingresos.']] },
-      { kind: 'quotes', cream: true, eyebrow: 'Clientes', h2: 'Acompañando a mis socios desde 2021', items: ['Importador de mobiliario, España', 'Estudio de interiorismo, Barcelona', 'Fundador, Menorca'] } ] },
+      { kind: 'quotes', pending: true, cream: true, eyebrow: 'Clientes', h2: 'Acompañando a mis socios desde 2021', items: ['Importador de mobiliario, España', 'Estudio de interiorismo, Barcelona', 'Fundador, Menorca'] } ] },
   fr: { title: 'Oriac Gimeno Consulting | Stratégie commerciale et gouvernance de l’IA',
     desc: "Développement d'affaires et stratégie commerciale pour les entreprises B2B internationales. Vingt ans en Europe, Amériques, Moyen-Orient, Maghreb et Afrique. Barcelone.",
     eyebrow: 'B2B international · Barcelone', h1: "L’IA ne prend pas les décisions commerciales. Les personnes, si.",
@@ -81,7 +81,7 @@ const home = {
         lLead: "La plupart des problèmes commerciaux sont mal diagnostiqués avant d’être mal gérés. Je pars des chiffres dont vous disposez déjà, j’établis ce qui se passe réellement, et seulement ensuite je recommande. Chaque recommandation porte le KPI qui prouve si elle a fonctionné.",
         rEyebrow: 'Mon processus', rTicks: [['Diagnostiquer avant de prescrire.', "Les faits d’abord, les avis ensuite."], ["Stratégie commerciale éclairée par l’IA.", 'La machine révèle, les personnes décident.'], ['Mise en œuvre sur le terrain.', "Je reste jusqu’à ce que cela tourne sans moi."], ['Gouvernance mesurable.', 'KPI définis, responsables et cadence de revue.']] },
       { kind: 'stats', eyebrow: 'Résultats', h2: 'Ce que cela a produit', items: [['20%', 'de croissance annuelle dans le segment de la santé.'], ['80%', 'du stock immobilisé récupéré et remis en vente.']] },
-      { kind: 'quotes', cream: true, eyebrow: 'Clients', h2: 'Aux côtés de mes partenaires depuis 2021', items: ['Importateur de mobilier, Espagne', "Studio d’architecture d’intérieur, Barcelone", 'Fondateur, Minorque'] } ] },
+      { kind: 'quotes', pending: true, cream: true, eyebrow: 'Clients', h2: 'Aux côtés de mes partenaires depuis 2021', items: ['Importateur de mobilier, Espagne', "Studio d’architecture d’intérieur, Barcelone", 'Fondateur, Minorque'] } ] },
   ca: { title: 'Oriac Gimeno Consulting | Estratègia comercial i governança de la IA',
     desc: 'Desenvolupament de negoci i estratègia comercial per a empreses B2B internacionals. Vint anys a Europa, Amèrica, Orient Mitjà, Magrib i Àfrica. Barcelona.',
     eyebrow: 'B2B internacional · Barcelona', h1: 'La IA no pren decisions comercials. Les persones sí.',
@@ -98,7 +98,7 @@ const home = {
         lLead: 'La majoria dels problemes comercials es diagnostiquen malament abans de gestionar-se malament. Començo pels números que ja tens, estableixo què està passant de debò i només llavors recomano. Cada recomanació porta el KPI que demostra si va funcionar.',
         rEyebrow: 'El meu procés', rTicks: [['Diagnosticar abans de receptar.', 'Primer l’evidència, després les opinions.'], ['Estratègia comercial informada per IA.', 'La màquina detecta patrons, les persones decideixen.'], ['Implantació sobre el terreny.', 'Em quedo fins que funciona sense mi.'], ['Governança mesurable.', 'KPI definits, responsables i cadència de revisió.']] },
       { kind: 'stats', eyebrow: 'Resultats', h2: 'Què ha produït això', items: [['20%', 'de creixement interanual al segment sanitari.'], ['80%', 'de l’estoc immobilitzat recuperat i retornat a ingressos.']] },
-      { kind: 'quotes', cream: true, eyebrow: 'Clients', h2: 'Acompanyant els meus socis des del 2021', items: ['Importador de mobiliari, Espanya', 'Estudi d’interiorisme, Barcelona', 'Fundador, Menorca'] } ] }
+      { kind: 'quotes', pending: true, cream: true, eyebrow: 'Clients', h2: 'Acompanyant els meus socis des del 2021', items: ['Importador de mobiliari, Espanya', 'Estudi d’interiorisme, Barcelona', 'Fundador, Menorca'] } ] }
 };
 
 export const pages = { '': home };
@@ -332,7 +332,7 @@ for (const l of LANGS) {
   pages['cases'][l] = { title:`${h[0]} | Oriac Gimeno Consulting`, desc:h[2], eyebrow:h[0], h1:h[1], lead:h[2],
     sections:[
       { kind:'caselist', items: caseItems.map((c,i)=>({ org:c[0], headline:c[1], desc:caseDesc[l][i] })) },
-      { kind:'quotes', cream:true, eyebrow:h[0], h2:'Clients', items:['Furniture importer, Spain','Interior design studio, Barcelona','Founder, Menorca'] }
+      { kind:'quotes', pending:true, cream:true, eyebrow:h[0], h2:'Clients', items:['Furniture importer, Spain','Interior design studio, Barcelona','Founder, Menorca'] }
     ] };
 }
 

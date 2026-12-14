@@ -34,11 +34,11 @@ const FORMSPREE = 'https://formspree.io/f/TU_ID';
     </div>
   </section>
 
-  {p.sections && p.sections.map(s => (
+  {p.sections && p.sections.filter(s => !s.pending).map(s => (
     <section class={(s.cream ? 'cream ' : '') + (s.kind === 'chain' ? 'tight' : '')}>
       <div class="wrap">
 
-        {s.kind === 'todo' && <div class="todo">{s.text}</div>}
+        {s.kind === 'todo' && import.meta.env.DEV && <div class="todo">{s.text}</div>}
 
         {s.kind === 'chain' && <>
           <p class="eyebrow">{s.eyebrow}</p>
@@ -132,14 +132,14 @@ const FORMSPREE = 'https://formspree.io/f/TU_ID';
               <p style="margin-bottom:14px;font-size:13.5px;color:var(--muted)"><label><input type="checkbox" required /> {s.accept} <a href={u(lang, 'privacy')}>{s.privacy}</a>.</label></p>
               <button class="btn" type="submit">{s.fields[4]}</button>
             </form>
-            <div class="todo">{s.todo}</div>
+            {import.meta.env.DEV && <div class="todo">{s.todo}</div>}
           </div>
         </div>}
 
         {s.kind === 'legal' && <div style="max-width:760px">
           <h2>{s.l1}</h2><p class="lead" style="margin-bottom:18px">{s.l1p}</p>
           <ul class="ticks">{s.rows.map(r => <li><strong>{r[0]}:</strong> {r[1]}</li>)}</ul>
-          <div class="todo">{s.todo}</div>
+          {import.meta.env.DEV && <div class="todo">{s.todo}</div>}
           <h2 style="margin-top:46px">{s.l2}</h2><p class="lead" style="margin-bottom:14px">{s.l2p}</p>
           <ul class="ticks">{s.priv.map(r => <li><strong>{r[0]}:</strong> {r[1]}</li>)}</ul>
           <h2 style="margin-top:46px">{s.l3}</h2><p class="lead">{s.l3p}</p>
