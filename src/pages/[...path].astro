@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGS, SLUGS, pages, ui } from '../data/content.js';
+
+export function getStaticPaths() {
+  const out = [];
+  for (const lang of LANGS) {
+    for (const slug of SLUGS) {
+      const parts = [lang === 'en' ? '' : lang, slug].filter(Boolean);
+      out.push({ params: { path: parts.length ? parts.join('/') : undefined }, props: { lang, slug } });
+    }
+  }
+  return out;
+}
+
+const { lang, slug } = Astro.props;
+const p = pages[slug][lang];
+const t = ui[lang];
+const u = (l, s) => '/' + [l === 'en' ? '' : l, s].filter(Boolean).join('/') + (l === 'en' && !s ? '' : '/');
+const EMAIL = 'oriac@oriacgimeno.com';
+const PHONE = '+34 614 16 54 16';
+const PHONE_RAW = '+34614165416';
+const FORMSPREE = 'https://formspree.io/f/TU_ID';
+---
+<Base lang={lang} slug={slug} title={p.title} desc={p.desc}>
+
+  <section class="hero" style={slug ? 'padding-bottom:40px' : ''}>
+    <div class="wrap">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <h1 set:html={p.h1} />
+      <div class="rule"></div>
+      {p.lead && <p class="lead">{p.lead}</p>}
+      {p.buttons && <div class="cta">{p.buttons.map(b => <a class={b.primary ? 'btn' : 'btn ghost'} href={u(lang, b.to)}>{b.t}</a>)}</div>}
+    </div>
+  </section>
+
+  {p.sections && p.sections.map(s => (
+    <section class={(s.cream ? 'cream ' : '') + (s.kind === 'chain' ? 'tight' : '')}>
+      <div class="wrap">
+
+        {s.kind === 'todo' && <div class="todo">{s.text}</div>}
+
+        {s.kind === 'chain' && <>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <div class="chain">{s.items.map((it, i) => <div><span>{String(i + 1).padStart(2, '0')}</span><p>{it}</p></div>)}</div>
+        </>}
+
+        {s.kind === 'cards' && <>
+          <p class="eyebrow">{s.eyebrow}</p>
+          <h2>{s.h2}</h2>
+          <div class="grid g4" style="margin-top:34px">
+            {s.items.map((it, i) => <div class="card"><div class="num">{String(i + 1).padStart(2, '0')}</div><h3>{it.h}</h3><p>{it.p}</p></div>)}
+          </div>
+          {s.ctaText && <p style="margin-top:28px"><a class="btn ghost" href={u(lang, s.ctaTo)}>{s.ctaText}</a></p>}
+        </>}
+
+        {s.kind === 'servicecards' && <div class="grid g2">
+          {s.items.map((it, i) => <div class="card">
+            <div class="num">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{it[0]}</h3><p>{it[1]}</p>
+            <ul class="ticks">{it[2].map(x => <li>{x}</li>)}</ul>
+          </div>)}
+        </div>}
+
+        {s.kind === 'split' && <div class="grid g2">
+          <div><p class="eyebrow">{s.lEyebrow}</p><h2>{s.lH2}</h2><p class="lead">{s.lLead}</p></div>
+          <div><p class="eyebrow">{s.rEyebrow}</p><ul class="ticks">{s.rTicks.map(x => <li><strong>{x[0]}</strong> {x[1]}</li>)}</ul></div>
+        </div>}
+
+        {s.kind === 'stats' && <>
+          <p class="eyebrow">{s.eyebrow}</p><h2>{s.h2}</h2>
+          <div class="grid g2" style="margin-top:36px">{s.items.map(x => <div class="stat"><b>{x[0]}</b><span>{x[1]}</span></div>)}</div>
+        </>}
+
+        {s.kind === 'quotes' && <>
+          <p class="eyebrow">{s.eyebrow}</p><h2>{s.h2}</h2>
+          <div class="todo">PEGA AQUÍ los tres testimonios con sus frases exactas, en src/data/content.js. No los he inventado a propósito.</div>
+          <div class="grid g3" style="margin-top:28px">{s.items.map(c => <div class="quote"><p>&ldquo;&hellip;&rdquo;</p><cite>{c}</cite></div>)}</div>
+        </>}
+
+        {s.kind === 'rich' && <>
+          {s.eyebrow && <p class="eyebrow">{s.eyebrow}</p>}
+          {s.h2 && <h2>{s.h2}</h2>}
+          {s.lead && <p class="lead">{s.lead}</p>}
+        </>}
+
+        {s.kind === 'timeline' && <div class="tl">
+          {s.items.map(it => <div class="tlrow">
+            <div class="tlyear">{it.year}</div>
+            <div class="tlbody">
+              <h3>{it.title}</h3>
+              <div class="tlorg">{it.org} · <span>{it.type === 'edu' ? t.edu : t.role}</span></div>
+              <p>{it.desc}</p>
+            </div>
+          </div>)}
+        </div>}
+
+        {s.kind === 'caselist' && <div class="grid g2">
+          {s.items.map((it, i) => <div class="card">
+            <div class="num">{String(i + 1).padStart(2, '0')}</div>
+            <h3>{it.org}</h3>
+            <p style="color:var(--terra);font-size:15px;margin-bottom:8px">{it.headline}</p>
+            <p>{it.desc}</p>
+          </div>)}
+        </div>}
+
+        {s.kind === 'credlist' && <div class="grid g3">
+          {s.items.map(it => <div class="card">
+            <h3 style="font-size:17px">{it.name}</h3>
+            <div class="tlorg" style="margin-bottom:8px">{it.org}</div>
+            <p>{it.desc}</p>
+          </div>)}
+        </div>}
+
+        {s.kind === 'contact' && <div class="grid g2">
+          <div>
+            <h2>{s.directH}</h2>
+            <ul class="ticks">
+              <li><strong>{s.labels[0]}:</strong> <a href={'mailto:' + EMAIL}>{EMAIL}</a></li>
+              <li><strong>{s.labels[1]}:</strong> <a href={'tel:' + PHONE_RAW}>{PHONE}</a></li>
+              <li><strong>{s.labels[2]}:</strong> <a href="https://www.linkedin.com/in/oriacgimeno/" rel="noopener">linkedin.com/in/oriacgimeno</a></li>
+              <li><strong>{s.labels[3]}:</strong> Barcelona</li>
+            </ul>
+          </div>
+          <div>
+            <h2>{s.formH}</h2>
+            <form action={FORMSPREE} method="POST">
+              <p style="margin-bottom:12px"><input name="name" placeholder={s.fields[0]} required style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit" /></p>
+              <p style="margin-bottom:12px"><input type="email" name="email" placeholder={s.fields[1]} required style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit" /></p>
+              <p style="margin-bottom:12px"><input name="company" placeholder={s.fields[2]} style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit" /></p>
+              <p style="margin-bottom:12px"><textarea name="message" rows="5" placeholder={s.fields[3]} required style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit"></textarea></p>
+              <p style="margin-bottom:14px;font-size:13.5px;color:var(--muted)"><label><input type="checkbox" required /> {s.accept} <a href={u(lang, 'privacy')}>{s.privacy}</a>.</label></p>
+              <button class="btn" type="submit">{s.fields[4]}</button>
+            </form>
+            <div class="todo">{s.todo}</div>
+          </div>
+        </div>}
+
+        {s.kind === 'legal' && <div style="max-width:760px">
+          <h2>{s.l1}</h2><p class="lead" style="margin-bottom:18px">{s.l1p}</p>
+          <ul class="ticks">{s.rows.map(r => <li><strong>{r[0]}:</strong> {r[1]}</li>)}</ul>
+          <div class="todo">{s.todo}</div>
+          <h2 style="margin-top:46px">{s.l2}</h2><p class="lead" style="margin-bottom:14px">{s.l2p}</p>
+          <ul class="ticks">{s.priv.map(r => <li><strong>{r[0]}:</strong> {r[1]}</li>)}</ul>
+          <h2 style="margin-top:46px">{s.l3}</h2><p class="lead">{s.l3p}</p>
+        </div>}
+
+      </div>
+    </section>
+  ))}
+
+  {!p.noBand && <section class="band"><div class="wrap">
+    <h2>{t.bandH}</h2><p>{t.bandP}</p>
+    <a class="btn" href={u(lang, 'contact')}>{t.cta}</a>
+  </div></section>}
+
+</Base>

@@ -1,0 +1,78 @@
+---
+import { LANGS, LANG_NAMES, SLUGS, ui, DRAFT } from '../data/content.js';
+const { lang, slug, title, desc } = Astro.props;
+const u = (l, s) => '/' + [l === 'en' ? '' : l, s].filter(Boolean).join('/') + (l === 'en' && !s ? '' : '/');
+const t = ui[lang];
+const isDraft = DRAFT.includes(slug);
+const navSlugs = ['', 'about', 'services', 'experience', 'cases', 'credentials', 'blog'];
+const site = 'https://oriacgimenoconsulting.com';
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={site + u(lang, slug)} />
+{isDraft && <meta name="robots" content="noindex,follow" />}
+{LANGS.map(l => <link rel="alternate" hreflang={l} href={site + u(l, slug)} />)}
+<link rel="alternate" hreflang="x-default" href={site + u('en', slug)} />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={site + u(lang, slug)} />
+<meta property="og:image" content={site + '/assets/og-logo.png'} />
+<link rel="icon" href="/assets/og-logo.png" />
+<link rel="stylesheet" href="/assets/style.css" />
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'ProfessionalService',
+  name: 'Oriac Gimeno Consulting', url: site + '/', image: site + '/assets/og-logo.png',
+  description: desc,
+  areaServed: ['Europe', 'Americas', 'Middle East', 'Maghreb', 'Africa'],
+  address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
+  founder: { '@type': 'Person', name: 'Oriac Gimeno Lozano', jobTitle: 'Business Development & Commercial Strategy', knowsLanguage: ['es','ca','en','fr'] }
+})} />
+</head>
+<body>
+<a class="skip" href="#main">{t.skip}</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href={u(lang, '')}><img src="/assets/og-logo.png" alt="" /><b>Oriac Gimeno Consulting</b></a>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('m').classList.toggle('open')">&#9776;</button>
+    <ul class="menu" id="m">
+      {navSlugs.map(s => <li><a href={u(lang, s)} aria-current={s === slug ? 'page' : undefined}>{t.nav[s]}</a></li>)}
+      <li><a href={u(lang, 'contact')} class="btn">{t.cta}</a></li>
+      <li><ul class="langs">{LANGS.map(l => <li><a class={l === lang ? 'on' : ''} href={u(l, slug)} hreflang={l} title={LANG_NAMES[l]}>{l}</a></li>)}</ul></li>
+    </ul>
+  </div>
+</header>
+<main id="main"><slot /></main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href={u(lang, '')} style="margin-bottom:14px"><img src="/assets/og-logo.png" alt="" /><b>Oriac Gimeno Consulting</b></a>
+        <p style="max-width:34ch">{t.tagline}</p>
+      </div>
+      <div><h4>{t.navigate}</h4><ul>{navSlugs.concat(['contact']).map(s => <li><a href={u(lang, s)}>{t.nav[s]}</a></li>)}</ul></div>
+      <div><h4>{t.services}</h4><ul>
+        <li><a href={u(lang, 'services')}>Go-to-Market</a></li>
+        <li><a href={u(lang, 'services')}>Commercial Intelligence</a></li>
+        <li><a href={u(lang, 'services')}>Agile Transformation</a></li>
+        <li><a href={u(lang, 'services')}>Digital Transition</a></li>
+      </ul></div>
+      <div><h4>{t.elsewhere}</h4><ul>
+        <li><a href="https://www.linkedin.com/in/oriacgimeno/" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://oriacgimeno.com" rel="noopener">Lab &amp; Tools</a></li>
+        <li><a href="https://github.com/" rel="noopener">GitHub</a></li>
+      </ul></div>
+    </div>
+    <div class="legalbar">
+      <span>&copy; 2026 Oriac Gimeno Lozano. {t.rights}</span>
+      <span><a href={u(lang, 'privacy')}>{t.legalLink}</a></span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
