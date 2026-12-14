@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { LANGS, SLUGS, pages, ui } from '../data/content.js';
+import { LANGS, SLUGS, pages, ui, EMAIL, PHONE, PHONE_RAW } from '../data/content.js';
 
 export function getStaticPaths() {
   const out = [];
@@ -17,10 +17,6 @@ const { lang, slug } = Astro.props;
 const p = pages[slug][lang];
 const t = ui[lang];
 const u = (l, s) => '/' + [l === 'en' ? '' : l, s].filter(Boolean).join('/') + (l === 'en' && !s ? '' : '/');
-const EMAIL = 'oriac@oriacgimeno.com';
-const PHONE = '+34 614 16 54 16';
-const PHONE_RAW = '+34614165416';
-const FORMSPREE = 'https://formspree.io/f/TU_ID';
 ---
 <Base lang={lang} slug={slug} title={p.title} desc={p.desc}>
 
@@ -122,9 +118,9 @@ const FORMSPREE = 'https://formspree.io/f/TU_ID';
               <li><strong>{s.labels[3]}:</strong> Barcelona</li>
             </ul>
           </div>
-          <div>
+          {!s.noForm && <div>
             <h2>{s.formH}</h2>
-            <form action={FORMSPREE} method="POST">
+            <form action="" method="POST">
               <p style="margin-bottom:12px"><input name="name" placeholder={s.fields[0]} required style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit" /></p>
               <p style="margin-bottom:12px"><input type="email" name="email" placeholder={s.fields[1]} required style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit" /></p>
               <p style="margin-bottom:12px"><input name="company" placeholder={s.fields[2]} style="width:100%;padding:12px;border:1px solid var(--hair);font:inherit" /></p>
@@ -133,7 +129,7 @@ const FORMSPREE = 'https://formspree.io/f/TU_ID';
               <button class="btn" type="submit">{s.fields[4]}</button>
             </form>
             {import.meta.env.DEV && <div class="todo">{s.todo}</div>}
-          </div>
+          </div>}
         </div>}
 
         {s.kind === 'legal' && <div style="max-width:760px">
