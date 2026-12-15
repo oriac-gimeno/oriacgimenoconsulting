@@ -276,7 +276,7 @@ for (const l of LANGS) {
   const a = aboutC[l];
   pages['about'][l] = { title:`${a.eyebrow} | Oriac Gimeno Consulting`, desc:a.lead, eyebrow:a.eyebrow, h1:a.h1, lead:a.lead,
     sections:[
-      { kind:'rich', eyebrow:a.story[0], h2:a.story[0], lead:a.story[1] },
+      { kind:'bio', eyebrow:a.story[0], h2:a.story[0], lead:a.story[1] },
       { kind:'split', cream:true, lEyebrow:a.mission[0], lH2:a.mission[0], lLead:a.mission[1], rEyebrow:a.vision[0], rTicks:[[a.vision[0]+'.', a.vision[1]]] },
       { kind:'cards', eyebrow:a.valuesH, h2:a.valuesH, items:a.values.map(v=>({h:v[0],p:v[1]})) },
       { kind:'stats', cream:true, eyebrow:a.figsH, h2:a.figsH, items:a.figs }

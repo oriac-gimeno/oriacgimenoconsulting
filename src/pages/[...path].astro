@@ -80,6 +80,20 @@ const u = (l, s) => '/' + [l === 'en' ? '' : l, s].filter(Boolean).join('/') + (
           {s.lead && <p class="lead">{s.lead}</p>}
         </>}
 
+        {s.kind === 'bio' && <div class="bio">
+          <figure class="biopic">
+            <picture>
+              <source srcset="/assets/oriac.webp" type="image/webp" />
+              <img src="/assets/oriac.jpg" alt="Oriac Gimeno Lozano" width="900" height="900" loading="eager" />
+            </picture>
+          </figure>
+          <div>
+            <p class="eyebrow">{s.eyebrow}</p>
+            <h2>{s.h2}</h2>
+            <p class="lead">{s.lead}</p>
+          </div>
+        </div>}
+
         {s.kind === 'timeline' && <div class="tl">
           {s.items.map(it => <div class="tlrow">
             <div class="tlyear">{it.year}</div>

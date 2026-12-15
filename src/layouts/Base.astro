@@ -22,7 +22,10 @@ const site = 'https://oriacgimenoconsulting.com';
 <meta property="og:title" content={title} />
 <meta property="og:description" content={desc} />
 <meta property="og:url" content={site + u(lang, slug)} />
-<meta property="og:image" content={site + '/assets/og-logo.png'} />
+<meta property="og:image" content={site + '/assets/og-card.jpg'} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/assets/og-logo.png" />
 <link rel="stylesheet" href="/assets/style.css" />
 <script type="application/ld+json" set:html={JSON.stringify({
@@ -31,7 +34,7 @@ const site = 'https://oriacgimenoconsulting.com';
   description: desc,
   areaServed: ['Europe', 'Americas', 'Middle East', 'Maghreb', 'Africa'],
   address: { '@type': 'PostalAddress', addressLocality: 'Barcelona', addressCountry: 'ES' },
-  founder: { '@type': 'Person', name: 'Oriac Gimeno Lozano', jobTitle: 'Business Development & Commercial Strategy', knowsLanguage: ['es','ca','en','fr'] }
+  founder: { '@type': 'Person', name: 'Oriac Gimeno Lozano', image: site + '/assets/oriac.jpg', jobTitle: 'Business Development & Commercial Strategy', knowsLanguage: ['es','ca','en','fr'] }
 })} />
 </head>
 <body>

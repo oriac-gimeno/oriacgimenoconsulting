@@ -134,3 +134,10 @@ footer a:hover{color:var(--terra)}
 .tlorg span{text-transform:uppercase;font-size:11px;letter-spacing:1.4px;color:var(--terra)}
 .tlbody p{font-size:15.5px;color:var(--muted);max-width:70ch}
 @media(max-width:640px){.tlrow{grid-template-columns:1fr;gap:6px;padding:22px 0}}
+
+/* bloque biografia con foto */
+.bio{display:grid;grid-template-columns:360px 1fr;gap:46px;align-items:center}
+.biopic{margin:0;position:relative}
+.biopic:before{content:"";position:absolute;left:-14px;top:-14px;width:96px;height:96px;background:var(--terra);z-index:0}
+.biopic img{width:100%;height:auto;display:block;position:relative;z-index:1}
+@media(max-width:860px){.bio{grid-template-columns:1fr;gap:28px}.biopic{max-width:300px}}
