@@ -141,3 +141,16 @@ footer a:hover{color:var(--terra)}
 .biopic:before{content:"";position:absolute;left:-14px;top:-14px;width:96px;height:96px;background:var(--terra);z-index:0}
 .biopic img{width:100%;height:auto;display:block;position:relative;z-index:1}
 @media(max-width:860px){.bio{grid-template-columns:1fr;gap:28px}.biopic{max-width:300px}}
+
+/* casos con detalle */
+.cases{display:flex;flex-direction:column;gap:0}
+.case{padding:44px 0;border-bottom:1px solid var(--hair)}
+.case:first-child{padding-top:0}
+.case:last-child{border-bottom:0}
+.casehead h2{margin-bottom:6px}
+.casesub{font-size:17px;color:var(--terra);margin-bottom:8px;max-width:60ch}
+.casemeta{font-size:12.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+.casech{margin-bottom:26px;max-width:78ch}
+.ticks.res li:before{background:var(--ink)}
+.caseref{margin-top:24px;padding-top:16px;border-top:1px solid var(--hair);font-size:14px;color:var(--muted)}
+.caseref strong{color:var(--ink);font-weight:600}

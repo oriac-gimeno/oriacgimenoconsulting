@@ -94,6 +94,30 @@ const u = (l, s) => '/' + [l === 'en' ? '' : l, s].filter(Boolean).join('/') + (
           </div>
         </div>}
 
+        {s.kind === 'casedetail' && <div class="cases">
+          {s.items.map((it, i) => <article class="case">
+            <header class="casehead">
+              <div class="num">{String(i + 1).padStart(2, '0')}</div>
+              <h2>{it.org}</h2>
+              <p class="casesub">{it.head}</p>
+              <p class="casemeta">{it.years} &middot; {it.sector}</p>
+            </header>
+            <p class="eyebrow">{s.labels.challenge}</p>
+            <p class="lead casech">{it.c}</p>
+            <div class="grid g2">
+              <div>
+                <p class="eyebrow">{s.labels.actions}</p>
+                <ul class="ticks">{it.a.map(x => <li>{x}</li>)}</ul>
+              </div>
+              <div>
+                <p class="eyebrow">{s.labels.results}</p>
+                <ul class="ticks res">{it.r.map(x => <li>{x}</li>)}</ul>
+              </div>
+            </div>
+            {it.ref && <p class="caseref"><strong>{s.labels.ref}:</strong> {it.ref}</p>}
+          </article>)}
+        </div>}
+
         {s.kind === 'timeline' && <div class="tl">
           {s.items.map(it => <div class="tlrow">
             <div class="tlyear">{it.year}</div>
