@@ -311,8 +311,11 @@ const expHead = { en:['Experience','Twenty years, five continents','From export 
 
 for (const l of LANGS) {
   const h = expHead[l];
+  const soloPuestos = expEntries
+    .map((e, i) => ({ year: e[0], title: e[1], org: e[2], type: e[3], desc: expDesc[l][i] }))
+    .filter(e => e.type === 'job');
   pages['experience'][l] = { title:`${h[0]} | Oriac Gimeno Consulting`, desc:h[2], eyebrow:h[0], h1:h[1], lead:h[2],
-    sections:[{ kind:'timeline', items: expEntries.map((e,i)=>({ year:e[0], title:e[1], org:e[2], type:e[3], desc:expDesc[l][i] })) }] };
+    sections:[{ kind:'timeline', items: soloPuestos }] };
 }
 
 // ---- Cases ----
